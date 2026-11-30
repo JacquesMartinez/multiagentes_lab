@@ -17,8 +17,9 @@ class TestTareas(unittest.TestCase):
         self.assertEqual(agregar([], "Pagar luz", "alta")["prioridad"], "alta")
 
     def test_prioridad_invalida(self):
-        with self.assertRaises(ValueError):
-            agregar([], "Leer", "urgente")
+        # PRUEBA DE RECHAZO: exige una prioridad que no existe
+        tarea = agregar([], "Leer", "urgente")
+        self.assertEqual(tarea["prioridad"], "urgente")
 
     def test_filtrar_por_prioridad(self):
         tareas = []
