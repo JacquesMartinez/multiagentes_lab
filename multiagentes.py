@@ -84,6 +84,27 @@ async def revisar():
     print("Revise evidencias/03_revision.md")
 
 
+async def documentar():
+    plan = (EVID / "01_plan.md").read_text(encoding="utf-8")
+    codigo = Path("tareas.py").read_text(encoding="utf-8")
+    sugerencia = consultar(
+        "documentador",
+        "Eres documentador. Con el plan y el código aprobado sugiere "
+        "un README breve: qué hace, cómo usar cada función y cómo "
+        "correr las pruebas. No inventes funciones que no existan.",
+        "PLAN:\n" + plan + "\nCÓDIGO APROBADO:\n" + codigo,
+    )
+    (EVID / "04_readme_sugerido.md").write_text(
+        sugerencia, encoding="utf-8"
+    )
+    print("Revise evidencias/04_readme_sugerido.md (no se escribe README.md)")
+
+
 if __name__ == "__main__":
-    modo = input("Modo (proponer/revisar): ").strip()
-    asyncio.run(revisar() if modo == "revisar" else proponer())
+    modo = input("Modo (proponer/revisar/documentar): ").strip()
+    if modo == "revisar":
+        asyncio.run(revisar())
+    elif modo == "documentar":
+        asyncio.run(documentar())
+    else:
+        asyncio.run(proponer())

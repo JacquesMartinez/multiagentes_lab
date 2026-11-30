@@ -28,6 +28,14 @@ class TestTareas(unittest.TestCase):
         altas = filtrar_por_prioridad(tareas, "alta")
         self.assertEqual([t["titulo"] for t in altas], ["Estudiar"])
 
+    def test_filtrar_media_por_defecto(self):
+        # Pedido en la revision cruzada del PR #1
+        tareas = []
+        agregar(tareas, "Leer")
+        agregar(tareas, "Pagar luz", "alta")
+        medias = filtrar_por_prioridad(tareas, "media")
+        self.assertEqual([t["titulo"] for t in medias], ["Leer"])
+
     def test_filtrar_prioridad_invalida(self):
         with self.assertRaises(ValueError):
             filtrar_por_prioridad([], "urgente")
